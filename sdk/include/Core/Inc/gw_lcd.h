@@ -60,15 +60,9 @@ uint8_t lcd_backlight_get();
 void lcd_backlight_set(uint8_t brightness);
 void lcd_backlight_on();
 void lcd_backlight_off();
-/* Queue the current active buffer for display at the next VBLANK and flip
- * the active index immediately (async). Do not cache the pointer from
- * lcd_get_active_buffer() across a swap — re-fetch after swap (get_active
- * waits out any pending reload before returning a writable back buffer). */
 void lcd_swap(void);
 void lcd_sync(void); // DEPRECATED
 void lcd_clone(void);
-/* Back buffer to draw into. Waits if a prior lcd_swap() has not yet landed
- * at VBLANK, so the returned pointer is never the live LTDC front buffer. */
 void* lcd_get_active_buffer(void);
 void* lcd_get_inactive_buffer(void);
 void lcd_set_buffers(uint16_t *buf1, uint16_t *buf2);
@@ -159,12 +153,16 @@ void lcd_convert_lut8_to_rgb565(const uint8_t *src, uint16_t *dst, size_t count,
  * No darkened twins are stored for the menu — menu pixels are drawn
  * AFTER odroid_overlay_darken_all(), so they never need a "darkened
  * menu pixel" lookup.
- * MAX is theme (4) + HUD white + panel gray + empty-bar darker gray. */
+ * MAX is theme (4) + HUD white + panel gray + empty-bar darker gray
+ * + Mario battery bar green/critical (must be reserved: nearest-match
+ * against a cart PLAYPAL picks wrong greens/reds in the launcher). */
 #define LCD_OVERLAY_CLUT_BASE  0x40   /* index 64 */
-#define LCD_OVERLAY_CLUT_MAX   7
+#define LCD_OVERLAY_CLUT_MAX   9
 #define LCD_OVERLAY_CLUT_WHITE 4      /* pure white — volume/brightness bars */
 #define LCD_OVERLAY_CLUT_GRAY  5      /* ~25% gray — HUD panel fallback */
 #define LCD_OVERLAY_CLUT_GRAY_DARK 6  /* ~12% gray — empty level boxes */
+#define LCD_OVERLAY_CLUT_BATT_GREEN    7  /* Mario HUD bar green 0x07C0 */
+#define LCD_OVERLAY_CLUT_BATT_CRITICAL 8  /* Mario HUD critical 0xD940 */
 
 /* Register the overlay theme colors (RGB888 0x00RRGGBB). Saves them for
  * lcd_pack_color() exact-match and for begin/end. When overlay slots sit

@@ -117,7 +117,10 @@ static size_t getromdata(unsigned char **data)
         printf("[lynx] RAM allocation failed, falling back to flash\n");
     }
 
-    *data = (unsigned char *)odroid_overlay_cache_file_in_flash(ACTIVE_FILE->path, &size, false);
+    /* B cancels the "Caching game…" pass and hot-boots the launcher.
+     * Bridge falls back to the non-cancellable slot on old firmware. */
+    *data = (unsigned char *)odroid_overlay_cache_file_in_flash_cancellable(
+        ACTIVE_FILE->path, &size, false);
     printf("[lynx] SD Card->Flash cache\n");
     return size;
 }

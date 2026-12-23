@@ -69,7 +69,7 @@ To refresh vendored headers/bridge from firmware:
 ./scripts/sync_from_firmware.sh /path/to/game-and-watch-retro-go-sd
 ```
 
-Template upstream: `retro-go-sd-templates` (SDK synced **2026-08-25**).
+Template upstream: `retro-go-sd-templates` (SDK synced **2026-12-23**).
 
 ## Debug crashes
 
