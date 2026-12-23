@@ -1,20 +1,20 @@
-# Changelog
-
-## [v0.0.1]
+## [v1.0.0]
+Stable version release
 
 ### Added
 
-- initial release
+- Nothing.
 
 ### Changed
 
+- Nothing.
+
 ### Fixed
+
+- Nothing.
 
 ### Install
 
-**Core (`PROJECT_KIND=core`, default)**
-
-- Copy `example.bin` to `/cores/` on the SD card.
-- Place test ROMs under `/roms/example/` (dirname matches `CORE_NAME` in the
-  Makefile).
+- Unzip the release archive onto the SD card root (`cores/lynx.bin`).
+- Place ROMs under `/roms/lynx/` (extensions: `lnx lyx`).
 - Requires firmware whose ABI matches `SDK_VERSION` in this repository.
